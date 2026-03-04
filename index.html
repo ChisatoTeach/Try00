@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Último Deseo del Guardián - Liberación</title>
+    <style>
+        /* Fuente misteriosa de templo */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=MedievalSharp&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel Decorative', cursive;
+            background-color: #0a0503;
+            color: #e9d8a6;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Capa de niebla */
+        .fog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(20, 10, 5, 0.2) 0%, rgba(0, 0, 0, 0.8) 100%);
+            pointer-events: none;
+            z-index: 1;
+            animation: fogPulse 8s infinite alternate ease-in-out;
+        }
+
+        @keyframes fogPulse {
+            0% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+
+        /* Contenedor de partículas de fuego */
+        .fire-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 12px;
+            background: linear-gradient(to top, #ff9900, #ffcc00, #ffffff);
+            border-radius: 50% 50% 0 0;
+            opacity: 0.7;
+            box-shadow: 0 0 15px #ff6600;
+            animation: rise linear infinite;
+        }
+
+        @keyframes rise {
+            from {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0.3;
+            }
+            to {
+                transform: translateY(-20vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Efecto de llama en los bordes */
+        .flame-border {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            box-shadow: inset 0 0 50px #ff3300, inset 0 0 100px #993300;
+            pointer-events: none;
+            z-index: 3;
+            animation: flicker 3s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { box-shadow: inset 0 0 50px #ff3300, inset 0 0 100px #993300; }
+            50% { box-shadow: inset 0 0 70px #ff6600, inset 0 0 130px #cc4400; }
+            100% { box-shadow: inset 0 0 50px #ff3300, inset 0 0 100px #993300; }
+        }
+
+        /* Contenido principal */
+        .content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 2rem;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(3px);
+            border-radius: 20px;
+            margin: 2rem;
+            box-shadow: 0 0 50px rgba(255, 100, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px #ff6600, 0 0 40px #ff3300;
+            letter-spacing: 4px;
+            font-family: 'MedievalSharp', cursive;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px #ff6600, 0 0 40px #ff3300; }
+            to { text-shadow: 0 0 30px #ffcc00, 0 0 60px #ff6600; }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #e9d8a6;
+            opacity: 0.9;
+        }
+
+        .temple-image {
+            width: 200px;
+            height: auto;
+            margin: 2rem 0;
+            filter: drop-shadow(0 0 30px #ff9900);
+            transition: transform 0.5s ease;
+        }
+
+        .temple-image:hover {
+            transform: scale(1.1) rotate(2deg);
+        }
+
+        .code-input-area {
+            background: rgba(30, 15, 5, 0.7);
+            border: 2px solid #b8860b;
+            border-radius: 50px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 0 30px rgba(255, 140, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        label {
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #ffcc99;
+        }
+
+        input[type="text"] {
+            width: 80%;
+            padding: 1rem;
+            font-size: 1.5rem;
+            text-align: center;
+            background: #2a1a0a;
+            border: 2px solid #b8860b;
+            border-radius: 30px;
+            color: #ffcc66;
+            font-family: 'Cinzel Decorative', cursive;
+            outline: none;
+            box-shadow: inset 0 0 20px #4a2a0a;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #ff9900;
+            box-shadow: 0 0 30px #ff6600, inset 0 0 20px #4a2a0a;
+        }
+
+        button {
+            margin-top: 1.5rem;
+            padding: 1rem 3rem;
+            font-size: 1.5rem;
+            font-family: 'Cinzel Decorative', cursive;
+            background: linear-gradient(145deg, #6b3f00, #3f2600);
+            border: 2px solid #b8860b;
+            border-radius: 50px;
+            color: #ffcc99;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 30px #ff6600;
+            letter-spacing: 2px;
+        }
+
+        button:hover {
+            background: linear-gradient(145deg, #8f5e00, #6b3f00);
+            box-shadow: 0 0 50px #ff9900;
+            transform: scale(1.05);
+            color: #ffffff;
+        }
+
+        .victory-message {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.7);
+            border: 4px solid #d4af37;
+            border-radius: 20px;
+            max-width: 800px;
+            display: none;
+            animation: appear 1s ease-out forwards;
+        }
+
+        @keyframes appear {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .victory-message p {
+            font-size: 2rem;
+            line-height: 1.5;
+            color: #ffd966;
+            text-shadow: 0 0 15px gold;
+            font-family: 'MedievalSharp', cursive;
+        }
+
+        .victory-message small {
+            display: block;
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            color: #c0a86a;
+        }
+
+        .guardian-img {
+            width: 150px;
+            height: auto;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 0 30px gold);
+            animation: float 3s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Efecto de relieve en el texto */
+        .relief {
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><rect width="100" height="100" fill="%23332211" /><path d="M20,20 L80,20 L80,80 L20,80 Z" fill="%23443322" stroke="%23b8860b" stroke-width="2"/><circle cx="50" cy="50" r="15" fill="%23664433" stroke="%23b8860b" stroke-width="2"/></svg>');
+            background-size: 200px;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        footer {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            color: #5a3e1a;
+            font-size: 0.8rem;
+            z-index: 20;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .subtitle { font-size: 1.2rem; }
+            input[type="text"] { width: 90%; }
+            button { font-size: 1.2rem; padding: 0.8rem 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Capa de niebla -->
+    <div class="fog"></div>
+
+    <!-- Partículas de fuego -->
+    <div class="fire-particles" id="fireParticles"></div>
+
+    <!-- Borde de llama -->
+    <div class="flame-border"></div>
+
+    <!-- Contenido principal -->
+    <div class="content">
+        <h1>⚡ EL ÚLTIMO DESEO ⚡</h1>
+        <div class="subtitle">del Guardián Zuhé</div>
+
+        <!-- Símbolo del templo (puedes cambiarlo por una imagen real) -->
+        <div class="temple-image">
+            <svg width="200" height="200" viewBox="0 0 200 200">
+                <!-- Templo estilizado -->
+                <polygon points="100,20 20,80 180,80 100,20" fill="#5d3a1a" stroke="#b8860b" stroke-width="4"/>
+                <rect x="60" y="80" width="80" height="60" fill="#4a2a0a" stroke="#b8860b" stroke-width="3"/>
+                <circle cx="100" cy="110" r="15" fill="#332211" stroke="#b8860b" stroke-width="3"/>
+                <line x1="100" y1="95" x2="100" y2="125" stroke="#b8860b" stroke-width="3"/>
+                <line x1="85" y1="110" x2="115" y2="110" stroke="#b8860b" stroke-width="3"/>
+                <!-- Fuegos a los lados -->
+                <circle cx="40" cy="140" r="15" fill="#ff6600" opacity="0.7">
+                    <animate attributeName="r" values="15;20;15" dur="2s" repeatCount="indefinite" />
+                </circle>
+                <circle cx="160" cy="140" r="15" fill="#ff6600" opacity="0.7">
+                    <animate attributeName="r" values="15;20;15" dur="2.5s" repeatCount="indefinite" />
+                </circle>
+            </svg>
+        </div>
+
+        <p class="subtitle">"Para liberar a Zuhé, debes ingresar el código maestro..."</p>
+
+        <!-- Área de ingreso de código -->
+        <div class="code-input-area">
+            <label for="codigo">🔮 Ingresa el código de liberación:</label>
+            <input type="text" id="codigo" maxlength="4" placeholder="____" inputmode="numeric" pattern="\d*">
+            <button id="liberarBtn">LIBERAR</button>
+        </div>
+
+        <!-- Mensaje de victoria (oculto inicialmente) -->
+        <div id="victoryMessage" class="victory-message">
+            <img src="https://cdn-icons-png.flaticon.com/512/3129/3129286.png" alt="Guardián liberado" class="guardian-img">
+            <p>✨ ¡EN HORA BUENA! ✨</p>
+            <p>DESPUÉS DE SIGLOS, ZUHÉ ES LIBRE,<br>Y AHORA USTEDES SE HAN CONVERTIDO<br>EN LOS NUEVOS GUARDIANES DEL TEMPLO.</p>
+            <small>Que la sabiduría del subjuntivo los guíe siempre.</small>
+        </div>
+    </div>
+
+    <footer>⚡ El Último Deseo del Guardián ⚡</footer>
+
+    <script>
+        // Código maestro correcto
+        const CODIGO_CORRECTO = "2246";
+
+        // Elementos del DOM
+        const inputCodigo = document.getElementById('codigo');
+        const btnLiberar = document.getElementById('liberarBtn');
+        const victoryMessage = document.getElementById('victoryMessage');
+        const fireParticles = document.getElementById('fireParticles');
+
+        // Generar partículas de fuego
+        function createParticles() {
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                // Posición aleatoria horizontal
+                particle.style.left = Math.random() * 100 + '%';
+                // Duración aleatoria de la animación
+                particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                // Retraso aleatorio
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                // Tamaño aleatorio
+                const size = Math.random() * 6 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size * 3 + 'px';
+                fireParticles.appendChild(particle);
+            }
+        }
+
+        // Cambiar color de partículas en victoria (fuego dorado)
+        function changeParticlesToGold() {
+            const particles = document.querySelectorAll('.particle');
+            particles.forEach(p => {
+                p.style.background = 'linear-gradient(to top, #ffd700, #ffff00, #ffffff)';
+                p.style.boxShadow = '0 0 20px gold';
+            });
+        }
+
+        // Manejar clic en botón liberar
+        btnLiberar.addEventListener('click', function() {
+            const codigoIngresado = inputCodigo.value.trim();
+
+            if (codigoIngresado === CODIGO_CORRECTO) {
+                // Mostrar mensaje de victoria
+                victoryMessage.style.display = 'block';
+
+                // Cambiar partículas a dorado
+                changeParticlesToGold();
+
+                // Deshabilitar input y botón
+                inputCodigo.disabled = true;
+                btnLiberar.disabled = true;
+
+                // Pequeño efecto de "explosión de luz"
+                document.body.style.boxShadow = 'inset 0 0 200px gold';
+                setTimeout(() => {
+                    document.body.style.boxShadow = '';
+                }, 1000);
+
+                // Reproducir un sonido imaginario (opcional)
+                // (No se incluye audio automático para no molestar, pero puedes añadirlo si quieres)
+            } else {
+                alert('❌ El código no es correcto. La puerta del templo permanece sellada.');
+                inputCodigo.value = '';
+                inputCodigo.focus();
+            }
+        });
+
+        // Permitir ingresar solo números
+        inputCodigo.addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+
+        // Inicializar partículas
+        createParticles();
+
+        // Efecto de tecla Enter
+        inputCodigo.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                btnLiberar.click();
+            }
+        });
+    </script>
+</body>
+</html>
